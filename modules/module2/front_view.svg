@@ -1,0 +1,30 @@
+<svg class="diagram" viewBox="-50 -50 100 100">
+	<defs>
+		<circle id="m3_carraige" cx="0" cy="0" r="3.0" stroke-width="0.3" fill="none" stroke="black"/>
+		<mask id="led_pixel">
+			<rect height="6" width="6" fill="white"/>
+			<circle cx="3" cy="3" r="2" fill="black"/>
+		</mask>
+		<pattern id="dot_grid" height="0.125" width="0.125">
+			<rect x="0" y="0" width="6" height="6" mask="url(#led_pixel)"/>
+		</pattern>
+		<pattern id="led-5mm" x="0" y="3" height="6" width="6" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse">
+			<circle cx="3" cy="3" r="2.7" stroke="red" fill="transparent" stroke-width="0.5"/>
+		</pattern>
+		<path id="button_B32"   d="M3.3,0 a2 2 37.71 0 1 -1.035 1.752 L0,3 h-2.7 v-6 h2.7 L2.265,-1.752 a2 2 37.71 0 1 1.035 1.752" stroke="none" stroke-width="0.5"/>
+	</defs>
+	<g>
+		<rect x="-45" y="-45" rx="10" ry="10" width="90" height="90" stroke="black" fill="transparent" stroke-width="1"/>
+		<circle cx="35" cy="-35" r="3.1" stroke="black" fill="transparent" stroke-width="1"/>
+		<!-- <use href="#m3_carraige" x="27" y="-27"/>
+		<use href="#m3_carraige" x="-27" y="-27"/>
+		<use href="#m3_carraige" x="-27" y="27"/>
+		<use href="#m3_carraige" x="27" y="27"/> -->
+		<rect x="-24" y="-24" height="48" width="48" fill="url(#dot_grid)" stroke="#000" stroke-width="1"/>
+		<use href="#button_B32" x="0" y="0" transform="translate(0 -30) rotate(-90)"/>
+		<use href="#button_B32" x="0" y="0" transform="translate(0 30) rotate(90)"/>
+		<use href="#button_B32" x="0" y="0" transform="translate(-30 0) rotate(180)"/>
+		<use href="#button_B32" x="0" y="0" transform="translate(30 0)"/>
+		<!-- <rect fill="url(#led-5mm)" x="-24" y="20.9" height="6" width="48"/> -->
+	</g>
+</svg>
