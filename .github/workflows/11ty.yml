@@ -85,9 +85,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: cd manual/ && npm install
       - name: Build 11ty site
         run: npx @11ty/eleventy
       # - name: Deploy to gh-pages
