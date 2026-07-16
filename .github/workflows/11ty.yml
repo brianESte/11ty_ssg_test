@@ -96,14 +96,26 @@ jobs:
       - name: Build 11ty site
         run: npx @11ty/eleventy
         working-directory: ./manual
-      - name: Deploy to Github pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Setup Pages
+        # id: pages
+        uses: actions/configure-pages@v5
+        # with:
+        # Automatically inject pathPrefix in your Gatsby configuration file.
+        #
+        # You may remove this line if you want to manage the configuration yourself.
+        # static_site_generator: 11ty
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./manual/public
-      # - name: Deploy to GitHub Pages
-      #   id: deployment
-      #   uses: actions/deploy-pages@v4
+          path: ./manual/public
+      # - name: Deploy to Github pages
+      #   uses: peaceiris/actions-gh-pages@v3
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: ./manual/public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   # Deployment job
   # deploy:
