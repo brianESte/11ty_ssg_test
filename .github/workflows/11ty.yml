@@ -86,12 +86,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Change to manual (SSG) directory
-        run: cd ./manual
+      # - name: Change to manual (SSG) directory
+      #   run: cd ./manual
       - name: Install dependencies
         run: npm install
+        working-directory: ./manual
       - name: Build 11ty site
         run: pwd && npx @11ty/eleventy
+        working-directory: ./manual
       # - name: Deploy to gh-pages
       #   uses: peaceiris/actions-gh-pages@v3
       #   with:
