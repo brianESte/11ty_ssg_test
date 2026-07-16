@@ -77,8 +77,8 @@ jobs:
   #       with:
   #         path: ./public
   build-and-deploy:
-    permissions:
-      contents: write
+    # permissions:
+    #   contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -114,7 +114,7 @@ jobs:
       #     github_token: ${{ secrets.GITHUB_TOKEN }}
       #     publish_dir: ./manual/public
       - name: Deploy to GitHub Pages
-        id: deployment
+        # id: deployment
         uses: actions/deploy-pages@v4
 
   # Deployment job
